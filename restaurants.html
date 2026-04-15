@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurantempfehlungen · das RUNDUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF9F7;
+    color: #2C2C2C;
+    -webkit-font-smoothing: antialiased;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: #2C2C2C;
+    color: #fff;
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #B8956A;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .intro {
+    padding: 20px 36px 16px;
+    font-size: 12.5px;
+    color: #6B6560;
+    line-height: 1.6;
+    font-style: italic;
+    border-bottom: 1px solid #E8E4DF;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #B8956A;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 18px 36px 8px;
+  }
+
+  .restaurants {
+    padding: 0 36px;
+  }
+
+  .restaurant {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F0EDE8;
+    align-items: start;
+  }
+
+  .restaurant:last-child {
+    border-bottom: none;
+  }
+
+  .r-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #2C2C2C;
+    margin-bottom: 3px;
+  }
+
+  .r-desc {
+    font-size: 11.5px;
+    color: #6B6560;
+    line-height: 1.5;
+  }
+
+  .r-meta {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .r-type {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #2C2C2C;
+    padding: 3px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .r-type.bayerisch { background: #6B5B3E; }
+  .r-type.italienisch { background: #8B4513; }
+  .r-type.griechisch { background: #4A6B59; }
+  .r-type.steakhouse { background: #6B3A3A; }
+  .r-type.eis { background: #B8956A; }
+
+  .r-address {
+    font-size: 10px;
+    color: #9B9590;
+    line-height: 1.4;
+  }
+
+  .tip-box {
+    margin: 16px 36px 0;
+    background: #fff;
+    border: 1px solid #E8E4DF;
+    border-radius: 6px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tip-icon {
+    width: 28px;
+    height: 28px;
+    background: #B8956A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .tip-text {
+    font-size: 11.5px;
+    color: #6B6560;
+    line-height: 1.5;
+  }
+
+  .tip-text strong {
+    color: #2C2C2C;
+  }
+
+  .footer {
+    margin-top: 20px;
+    padding: 16px 36px;
+    background: #2C2C2C;
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  @media print {
+    body { width: 210mm; min-height: 297mm; }
+    .header, .footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .r-type { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>Unsere Restaurantempfehlungen</h1>
+    <span class="header-sub">das RUNDUM</span>
+  </div>
+</div>
+
+<div class="intro">
+  Bad Reichenhall hat kulinarisch viel zu bieten &mdash; von traditionell bayerisch bis mediterran. Hier sind unsere pers&ouml;nlichen Empfehlungen f&uuml;r Sie. Gerne reservieren wir auch f&uuml;r Sie &mdash; sprechen Sie uns einfach an der Rezeption an.
+</div>
+
+<div class="section-title">Bayerisch &amp; Regional</div>
+<div class="restaurants">
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">Wieninger Schwabenb&auml;u</div>
+      <div class="r-desc">Traditionswirtshaus mit gem&uuml;tlichem Biergarten unter Kastanien. Bekannt f&uuml;r Schweinekrustenbraten, Schweinshaxe und hausgemachten Kartoffelsalat. Regionales Wieninger Bier frisch vom Fass.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type bayerisch">Bayerisch</div>
+      <div class="r-address">Salzburger Str. 22<br>Di&ndash;So, 08:00&ndash;23:00<br>Mo Ruhetag</div>
+    </div>
+  </div>
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">Brauereigasthof B&uuml;rgerb&auml;u</div>
+      <div class="r-desc">Traditionsbrauerei seit Jahrhunderten, direkt am Rathausplatz. Bayerische Klassiker, hausgebrautes Bier und ein sch&ouml;ner Biergarten. Ideal f&uuml;r einen gem&uuml;tlichen Abend.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type bayerisch">Bayerisch</div>
+      <div class="r-address">Waaggasse 1&ndash;2<br>Altstadt/Rathausplatz</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-title">Italienisch</div>
+<div class="restaurants">
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">Pizzeria La Forchetta di don Camillo</div>
+      <div class="r-desc">Ein echter Geheimtipp! Kleine, authentische Pizzeria mit hervorragender Pizza, Pasta und himmlischen Desserts (Panna Cotta!). Freundlicher Service und faire Preise.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type italienisch">Italienisch</div>
+      <div class="r-address">Poststra&szlig;e 20<br>Fu&szlig;g&auml;ngerzone</div>
+    </div>
+  </div>
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">iL Centro Ristorante-Pizzeria &amp; Eiscaf&eacute;</div>
+      <div class="r-desc">Charmantes Restaurant in einem historischen Geb&auml;ude von 1863 mit beeindruckendem Deckenfresko. Steinofenpizza, Pasta und hausgemachtes Eis. T&auml;glich ge&ouml;ffnet bis 23 Uhr.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type italienisch">Italienisch</div>
+      <div class="r-address">Altstadt<br>T&auml;glich bis 23:00</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-title">Griechisch</div>
+<div class="restaurants">
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">Restaurant Delphi</div>
+      <div class="r-desc">Griechisches Restaurant mitten in der Fu&szlig;g&auml;ngerzone mit sch&ouml;ner Terrasse. Frisch gegrilltes Souvlaki, Mezze und Fischgerichte. Herzliche Gastfreundschaft und gro&szlig;z&uuml;gige Portionen.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type griechisch">Griechisch</div>
+      <div class="r-address">Poststra&szlig;e 21<br>Mo&ndash;Di &amp; Do&ndash;So<br>Mi Ruhetag</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-title">Steaks &amp; Burger</div>
+<div class="restaurants">
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">B306 im Schl&ouml;ssl</div>
+      <div class="r-desc">Uriges Steakhouse und erstes Tap-House in Bad Reichenhall. Premium-Steaks, Ribs, Burger und eine gro&szlig;e Auswahl an Craft-Bieren vom Fass. Perfekt f&uuml;r Fleischliebhaber.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type steakhouse">Steakhouse</div>
+      <div class="r-address">Max-Aicher-Platz 1</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-title">Eis &amp; Caf&eacute;</div>
+<div class="restaurants">
+
+  <div class="restaurant">
+    <div>
+      <div class="r-name">Eiscaf&eacute;s in der Fu&szlig;g&auml;ngerzone</div>
+      <div class="r-desc">In der Reichenhaller Fu&szlig;g&auml;ngerzone finden Sie mehrere gem&uuml;tliche Eiscaf&eacute;s &mdash; ideal f&uuml;r eine Pause beim Stadtbummel. Hausgemachtes Eis, Kaffee und kleine S&uuml;&szlig;speisen.</div>
+    </div>
+    <div class="r-meta">
+      <div class="r-type eis">Eis &amp; Caf&eacute;</div>
+      <div class="r-address">Fu&szlig;g&auml;ngerzone</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="tip-box">
+  <div class="tip-icon">!</div>
+  <div class="tip-text">
+    <strong>Tipp von uns:</strong> Gerade in der Hauptsaison empfehlen wir, vorab zu reservieren &mdash; besonders f&uuml;rs Schwabenb&auml;u und Delphi. Gerne &uuml;bernehmen wir das f&uuml;r Sie! Sprechen Sie uns einfach an der Rezeption an oder rufen Sie an: <strong>+49 (0) 8651 996 11 00</strong>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Boardinghouse das RUNDUM</strong> &middot; Baderstra&szlig;e 3 &middot; 83435 Bad Reichenhall<br>
+  Tel. +49 (0) 8651 996 11 00 &middot; www.das-rundum.de<br>
+  Wir w&uuml;nschen Ihnen einen guten Appetit und einen wunderbaren Aufenthalt!
+</div>
+
+</body>
+</html>

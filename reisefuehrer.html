@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reiseführer · das RUNDUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF9F7;
+    color: #2C2C2C;
+    -webkit-font-smoothing: antialiased;
+    width: 210mm;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: #2C2C2C;
+    color: #fff;
+    padding: 28px 36px 24px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #B8956A;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 26px;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .intro {
+    padding: 18px 36px 14px;
+    font-size: 12.5px;
+    color: #6B6560;
+    line-height: 1.6;
+    font-style: italic;
+    border-bottom: 1px solid #E8E4DF;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #B8956A;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 16px 36px 6px;
+  }
+
+  .items {
+    padding: 0 36px;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F0EDE8;
+    align-items: start;
+  }
+
+  .item:last-child { border-bottom: none; }
+
+  .i-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 13.5px;
+    color: #2C2C2C;
+    margin-bottom: 2px;
+  }
+
+  .i-desc {
+    font-size: 11.5px;
+    color: #6B6560;
+    line-height: 1.45;
+  }
+
+  .i-meta {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .i-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 3px;
+  }
+
+  .tag-natur { background: #4A7C59; }
+  .tag-salzburg { background: #6B5B3E; }
+  .tag-indoor { background: #2E6BA6; }
+  .tag-familie { background: #B8956A; }
+
+  .i-detail {
+    font-size: 10px;
+    color: #9B9590;
+    line-height: 1.4;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    padding: 0 36px;
+  }
+
+  .two-col .col-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: #2C2C2C;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #E8E4DF;
+    margin-bottom: 6px;
+    margin-top: 8px;
+  }
+
+  .two-col .mini-item {
+    font-size: 11.5px;
+    color: #6B6560;
+    padding: 4px 0;
+    line-height: 1.4;
+  }
+
+  .two-col .mini-name {
+    font-weight: 600;
+    color: #2C2C2C;
+  }
+
+  .tip-box {
+    margin: 14px 36px 0;
+    background: #fff;
+    border: 1px solid #E8E4DF;
+    border-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tip-icon {
+    width: 26px;
+    height: 26px;
+    background: #B8956A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tip-text {
+    font-size: 11px;
+    color: #6B6560;
+    line-height: 1.5;
+  }
+
+  .tip-text strong { color: #2C2C2C; }
+
+  .footer {
+    margin-top: 16px;
+    padding: 14px 36px;
+    background: #2C2C2C;
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer strong { color: #fff; font-weight: 500; }
+
+  @media print {
+    body { width: 210mm; }
+    .header, .footer, .i-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>Reisef&uuml;hrer Berchtesgadener Land</h1>
+    <span class="header-sub">das RUNDUM</span>
+  </div>
+</div>
+
+<div class="intro">
+  Entdecken Sie eine der sch&ouml;nsten Regionen Bayerns &mdash; von alpinen Gipfeln &uuml;ber kristallklare Seen bis zur Mozartstadt Salzburg. Hier sind unsere pers&ouml;nlichen Empfehlungen f&uuml;r Sie.
+</div>
+
+<!-- NATUR & BERGE -->
+<div class="section-title">Natur &amp; Berge</div>
+<div class="items">
+  <div class="item">
+    <div>
+      <div class="i-name">K&ouml;nigssee &amp; St. Bartholom&auml;</div>
+      <div class="i-desc">Smaragdgr&uuml;ner Bergsee mit Elektrobooten. Malerwinkel-Rundweg (30 Min.) oder Bootsfahrt bis St. Bartholom&auml; und Obersee.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-natur">Natur</div>
+      <div class="i-detail">ca. 25 Min. Fahrt<br>Ganzer Tag empfohlen</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Kehlsteinhaus (Eagles Nest)</div>
+      <div class="i-desc">Historisches Panoramahaus auf 1.834m. Busshuttle ab Obersalzberg, spektakul&auml;rer Aufzug durch den Fels. Nur Mai&ndash;Oktober.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-natur">Natur</div>
+      <div class="i-detail">ca. 30 Min. + Bus<br>Halber Tag</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Hintersee &amp; Zauberwald</div>
+      <div class="i-desc">Malerischer Bergsee bei Ramsau. Umrundung ca. 1,5 Stunden, dazu der mystische Zauberwald-Wanderweg &uuml;ber moosbewachsene Felsen.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-natur">Natur</div>
+      <div class="i-detail">ca. 30 Min. Fahrt<br>2&ndash;3 Stunden</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Predigtstuhlbahn Bad Reichenhall</div>
+      <div class="i-desc">&Auml;lteste im Original erhaltene Seilbahn der Welt. Oben: Panorama-Terrasse, Wanderwege und Alm-Restaurant auf 1.614m.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-natur">Natur</div>
+      <div class="i-detail">Direkt in BGL<br>Halber Tag</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Ro&szlig;feld-Panoramastra&szlig;e</div>
+      <div class="i-desc">H&ouml;chste befahrbare Stra&szlig;e Deutschlands. Atemberaubender 360&deg;-Rundblick auf die Berchtesgadener Alpen.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-natur">Natur</div>
+      <div class="i-detail">Mautstra&szlig;e<br>1&ndash;2 Stunden</div>
+    </div>
+  </div>
+</div>
+
+<!-- SALZBURG -->
+<div class="section-title">Salzburg &mdash; ca. 20 Min. Fahrt</div>
+<div class="items">
+  <div class="item">
+    <div>
+      <div class="i-name">Altstadt &amp; Getreidegasse</div>
+      <div class="i-desc">UNESCO-Weltkulturerbe. Mozarts Geburtshaus, Dom, historische Gassen mit traditionellen Zunftschildern. Perfekt zum Bummeln.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-salzburg">Salzburg</div>
+      <div class="i-detail">Halber oder ganzer Tag</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Festung Hohensalzburg</div>
+      <div class="i-desc">Gr&ouml;&szlig;te vollst&auml;ndig erhaltene Burg Mitteleuropas. Erreichbar per Standseilbahn. Grandioser Blick &uuml;ber die Stadt.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-salzburg">Salzburg</div>
+      <div class="i-detail">2&ndash;3 Stunden</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Schloss &amp; Garten Mirabell</div>
+      <div class="i-desc">Barocker Lustgarten mit Blick auf die Festung. Bekannt aus &bdquo;Sound of Music&ldquo;. Ideal f&uuml;r einen Spaziergang.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-salzburg">Salzburg</div>
+      <div class="i-detail">Eintritt frei<br>1 Stunde</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHLECHTWETTER -->
+<div class="section-title">Schlechtwetter-Tipps</div>
+<div class="items">
+  <div class="item">
+    <div>
+      <div class="i-name">Salzbergwerk Berchtesgaden</div>
+      <div class="i-desc">Mit Bergmannskutte &uuml;ber Holzrutschen und mit dem Flo&szlig; &uuml;ber den unterirdischen Spiegelsee. Erlebnis f&uuml;r alle Altersgruppen.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-indoor">Indoor</div>
+      <div class="i-detail">ca. 20 Min. Fahrt<br>ca. 2 Stunden</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Alte Saline Bad Reichenhall</div>
+      <div class="i-desc">Historisches Salz-Industriedenkmal mit unterirdischen Stollen, Wasserr&auml;dern und Sole-Quellen. Direkt in Bad Reichenhall.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-indoor">Indoor</div>
+      <div class="i-detail">Zentrum BGL<br>1&ndash;1,5 Stunden</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">RupertusTherme Bad Reichenhall</div>
+      <div class="i-desc">Sole-Therme mit Saunalandschaft, Solebecken und Wellnessbereich. Ideal zum Entspannen an Regentagen.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-indoor">Indoor</div>
+      <div class="i-detail">Zentrum BGL<br>Halber Tag</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Haus der Berge (Nationalpark-Zentrum)</div>
+      <div class="i-desc">Interaktive Ausstellung &uuml;ber die Natur des Nationalparks. Von der Tiefsee des K&ouml;nigssees bis zu den Gipfeln.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-indoor">Indoor</div>
+      <div class="i-detail">Berchtesgaden<br>1,5&ndash;2 Stunden</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAMILIEN -->
+<div class="section-title">Familien &amp; Kinder</div>
+<div class="items">
+  <div class="item">
+    <div>
+      <div class="i-name">Sommerrodelbahn am Obersalzberg</div>
+      <div class="i-desc">600m lange Rodelbahn mit Alpenblick. Dazu Spielplatz und Streichelzoo. Spa&szlig; f&uuml;r die ganze Familie.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-familie">Familie</div>
+      <div class="i-detail">ca. 20 Min. Fahrt<br>2&ndash;3 Stunden</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Salzburger Tiergarten Hellbrunn</div>
+      <div class="i-desc">Zoo am Schloss Hellbrunn mit 1.500 Tieren. Dazu die ber&uuml;hmten Wasserspiele &mdash; Achtung, nass werden geh&ouml;rt dazu!</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-familie">Familie</div>
+      <div class="i-detail">Salzburg<br>Halber Tag</div>
+    </div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="i-name">Wimbachklamm</div>
+      <div class="i-desc">Beeindruckende Klamm-Wanderung auf Holzstegen &uuml;ber tosendes Wasser. Kurz (ca. 30 Min.) und auch f&uuml;r Kinder gut machbar.</div>
+    </div>
+    <div class="i-meta">
+      <div class="i-tag tag-familie">Familie</div>
+      <div class="i-detail">Ramsau<br>1 Stunde</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPPS -->
+<div class="tip-box">
+  <div class="tip-icon">!</div>
+  <div class="tip-text">
+    <strong>G&auml;stekarte:</strong> Mit Ihrer G&auml;stekarte fahren Sie kostenlos mit allen Bussen und Bergbahnen in der Region. Erh&auml;ltlich an der Rezeption. Fragen Sie uns auch gerne nach aktuellen Veranstaltungstipps!
+  </div>
+</div>
+
+<div class="tip-box" style="margin-top: 8px;">
+  <div class="tip-icon">!</div>
+  <div class="tip-text">
+    <strong>Restaurantempfehlungen:</strong> Unsere pers&ouml;nlichen Tipps f&uuml;r bayerische, italienische und griechische K&uuml;che finden Sie in unserem separaten Restaurantf&uuml;hrer. Gerne reservieren wir f&uuml;r Sie &mdash; sprechen Sie uns einfach an!
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Boardinghouse das RUNDUM</strong> &middot; Baderstra&szlig;e 3 &middot; 83435 Bad Reichenhall<br>
+  Tel. +49 (0) 8651 996 11 00 &middot; www.das-rundum.de<br>
+  Wir w&uuml;nschen Ihnen unvergessliche Tage im Berchtesgadener Land!
+</div>
+
+</body>
+</html>
